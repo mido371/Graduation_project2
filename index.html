@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول | مختبر بشاره</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { cairo: ['Cairo', 'sans-serif'] },
+                    colors: {
+                        gold: {
+                            400: '#E6C35C',
+                            500: '#D4AF37',
+                            600: '#AA8C2C',
+                        },
+                        obsidian: '#0F172A',
+                        charcoal: '#1E293B'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Cairo', sans-serif; }
+        .bg-login-pattern {
+            background-image: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), 
+                              url('https://images.unsplash.com/photo-1554034483-04fda0d3507b?q=80&w=2070');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="bg-login-pattern min-h-screen flex items-center justify-center p-4">
+
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden">
+        <div class="bg-obsidian p-8 text-center border-b-4 border-gold-500">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-gold-500/10 rounded-full mb-4">
+                <i class="fa-solid fa-lock text-gold-500 text-2xl"></i>
+            </div>
+            <h2 class="text-white text-2xl font-black">تسجيل الدخول</h2>
+            <p class="text-gray-400 text-sm mt-2">مرحباً بك في نظام مختبر بشاره</p>
+        </div>
+
+        <form action="Dashboard.html" method="get" class="p-8 space-y-6">
+            
+            <div class="space-y-2">
+                <label for="username" class="block text-sm font-bold text-obsidian">اسم المستخدم</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400">
+                        <i class="fa-solid fa-user text-sm"></i>
+                    </span>
+                    <input type="text" id="username" name="username" 
+                           class="w-full pr-10 pl-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition"
+                           placeholder="أدخل اسم المستخدم" required minlength="3">
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <label for="password" class="block text-sm font-bold text-obsidian">كلمة المرور</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400">
+                        <i class="fa-solid fa-key text-sm"></i>
+                    </span>
+                    <input type="password" id="password" name="password" 
+                           class="w-full pr-10 pl-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition"
+                           placeholder="أدخل كلمة المرور" required minlength="6">
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between text-sm">
+                <label class="flex items-center gap-2 cursor-pointer group">
+                    <input type="checkbox" id="remember" name="remember" class="w-4 h-4 accent-gold-500">
+                    <span class="text-gray-600 group-hover:text-gold-600 transition">تذكرني</span>
+                </label>
+                <a href="#" class="text-gold-600 font-semibold hover:text-gold-400 transition">نسيت كلمة المرور؟</a>
+            </div>
+
+            <button type="submit" 
+                    class="w-full bg-gold-500 hover:bg-gold-600 text-obsidian font-black py-3 rounded-lg shadow-lg shadow-gold-500/20 transition transform hover:-translate-y-1 active:scale-95">
+                دخول للنظام
+            </button>
+
+            <div class="text-center text-sm text-gray-500">
+                ليس لديك حساب؟ 
+                <a href="#" class="text-gold-600 font-bold hover:underline">سجل الآن كعميل جديد</a>
+            </div>
+        </form>
+
+        <div class="bg-gray-50 py-4 text-center border-t border-gray-100">
+            <a href="index.html" class="text-xs text-gray-400 hover:text-gold-600 transition">
+                <i class="fa-solid fa-arrow-right ml-1"></i> العودة للرئيسية
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

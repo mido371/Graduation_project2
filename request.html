@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طلب تحليل عينة | مختبر بشاره</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { cairo: ['Cairo', 'sans-serif'] },
+                    colors: {
+                        gold: {
+                            400: '#E6C35C',
+                            500: '#D4AF37',
+                            600: '#AA8C2C',
+                        },
+                        obsidian: '#0F172A',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Cairo', sans-serif; }
+        .form-step-active { border-color: #D4AF37; background-color: #FDF9ED; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+    <nav class="bg-obsidian py-4 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 text-white">
+                <i class="fa-solid fa-flask text-gold-500 text-2xl"></i>
+                <span class="font-bold">مختبر بشارة</span>
+            </a>
+            <a href="index.html" class="text-gray-300 hover:text-gold-500 transition text-sm">
+                <i class="fa-solid fa-arrow-left ml-1"></i> العودة للرئيسية
+            </a>
+        </div>
+    </nav>
+
+    <header class="bg-white border-b py-10 mb-10">
+        <div class="max-w-3xl mx-auto px-4 text-center">
+            <h1 class="text-3xl font-black text-obsidian mb-2">طلب تحليل مخبري جديد</h1>
+            <p class="text-gray-500">يرجى ملء البيانات التالية بدقة لضمان سرعة معالجة العينة</p>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 pb-20">
+        <form action="#" method="POST" class="space-y-8">
+            
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                <div class="flex items-center gap-3 mb-6 border-b pb-4">
+                    <i class="fa-solid fa-user-tag text-gold-500 text-xl"></i>
+                    <h3 class="text-xl font-bold text-obsidian">بيانات العميل</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-gray-700">الاسم الكامل</label>
+                        <input type="text" placeholder="مثال: محمد أحمد علي" class="w-full p-3 bg-gray-50 border rounded-lg outline-none focus:ring-2 focus:ring-gold-500 transition">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-gray-700">رقم الهاتف (واتساب)</label>
+                        <input type="tel" placeholder="0123456789" class="w-full p-3 bg-gray-50 border rounded-lg outline-none focus:ring-2 focus:ring-gold-500 transition text-left" dir="ltr">
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                <div class="flex items-center gap-3 mb-6 border-b pb-4">
+                    <i class="fa-solid fa-vial text-gold-500 text-xl"></i>
+                    <h3 class="text-xl font-bold text-obsidian">تفاصيل العينة</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-gray-700">نوع المعدن المتوقع</label>
+                        <select class="w-full p-3 bg-gray-50 border rounded-lg outline-none focus:ring-2 focus:ring-gold-500 transition">
+                            <option>ذهب (خام)</option>
+                            <option>ذهب (مسبوك/سبائك)</option>
+                            <option>فضة</option>
+                            <option>معادن أخرى</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-gray-700">الوزن التقريبي (جرام)</label>
+                        <input type="number" placeholder="0.00" class="w-full p-3 bg-gray-50 border rounded-lg outline-none focus:ring-2 focus:ring-gold-500 transition">
+                    </div>
+                </div>
+                
+                <div class="space-y-2">
+                    <label class="block text-sm font-semibold text-gray-700">نوع التحليل المطلوب</label>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <label class="flex flex-col p-4 border-2 rounded-xl cursor-pointer hover:border-gold-500 transition group relative">
+                            <input type="radio" name="service" class="absolute opacity-0" checked>
+                            <i class="fa-solid fa-bolt-lightning mb-2 text-gold-500 group-hover:scale-110 transition"></i>
+                            <span class="font-bold text-sm">تحليل سريع (XRF)</span>
+                            <span class="text-xs text-gray-400">نتائج خلال 30 دقيقة</span>
+                        </label>
+                        <label class="flex flex-col p-4 border-2 rounded-xl cursor-pointer hover:border-gold-500 transition group relative">
+                            <input type="radio" name="service" class="absolute opacity-0">
+                            <i class="fa-solid fa-fire-burner mb-2 text-gold-500 group-hover:scale-110 transition"></i>
+                            <span class="font-bold text-sm">تحليل شامل (Fire Assay)</span>
+                            <span class="text-xs text-gray-400">دقة متناهية (24 ساعة)</span>
+                        </label>
+                        <label class="flex flex-col p-4 border-2 rounded-xl cursor-pointer hover:border-gold-500 transition group relative">
+                            <input type="radio" name="service" class="absolute opacity-0">
+                            <i class="fa-solid fa-certificate mb-2 text-gold-500 group-hover:scale-110 transition"></i>
+                            <span class="font-bold text-sm">شهادة معايرة رسمية</span>
+                            <span class="text-xs text-gray-400">لأغراض التصدير والتجارة</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                <div class="space-y-2">
+                    <label class="block text-sm font-semibold text-gray-700">ملاحظات إضافية (اختياري)</label>
+                    <textarea rows="4" placeholder="هل هناك تعليمات خاصة؟" class="w-full p-3 bg-gray-50 border rounded-lg outline-none focus:ring-2 focus:ring-gold-500 transition"></textarea>
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center gap-4">
+                <button type="submit" class="w-full md:w-auto px-12 py-4 bg-gold-500 hover:bg-gold-600 text-obsidian font-black text-lg rounded-xl shadow-xl shadow-gold-500/20 transition transform hover:-translate-y-1">
+                    تأكيد وإرسال الطلب
+                </button>
+                <p class="text-xs text-gray-400 flex items-center gap-1">
+                    <i class="fa-solid fa-shield-halved"></i>
+                  بياناتك وعيناتك محمية بموجب سياسة الخصوصية والأمان في مختبر بشاره
+              
+                </p>
+            </div>
+
+        </form>
+    </main>
+
+    <footer class="py-8 text-center text-gray-400 text-sm">
+        &copy; 2026 مختبر بشاره للتحليل المعدني - الخرطوم، السودان
+    </footer>
+
+    <script>
+        // تحسين بسيط لتغيير شكل الكارت المختار عند الضغط
+        const serviceCards = document.querySelectorAll('label[class*="border-2"]');
+        serviceCards.forEach(card => {
+            card.addEventListener('click', function() {
+                serviceCards.forEach(c => c.classList.remove('form-step-active'));
+                this.classList.add('form-step-active');
+            });
+        });
+    </script>
+</body>
+</html>
